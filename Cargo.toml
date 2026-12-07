@@ -1,0 +1,20 @@
+[package]
+name = "lumen"
+version = "0.1.0"
+edition = "2021"
+description = "Lumen - a CPU path tracer in Rust, in the spirit of Blender Cycles"
+license = "MIT"
+
+[lib]
+name = "liblumen"
+crate-type = ["cdylib"]
+
+[dependencies]
+rayon = "1.10"
+png = "0.17"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
